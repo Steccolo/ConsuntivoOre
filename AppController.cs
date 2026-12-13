@@ -176,7 +176,11 @@ internal sealed class AppController
 
     private static void BringToFront(Window window)
     {
-        if (!window.IsVisible) window.Show();
+        if (!window.IsVisible)
+        {
+            window.Show();
+            Views.ScreenFit.Apply(window); // su uno schermo piccolo la barra del titolo poteva uscire dal bordo
+        }
         if (window.WindowState == WindowState.Minimized) window.WindowState = WindowState.Normal;
         window.Topmost = true;
         window.Activate();

@@ -264,6 +264,18 @@ Rilasciata come `v2.0.0` dopo la prova dell'utente ("sembra andare tutto"), con 
 
 ---
 
+## 2.0.3 — Finestre dentro lo schermo (13/12/2026)
+
+- Problema: sul PC da lavoro (14", scala di Windows alta) all'avvio del computer la finestra principale si apriva
+  senza barra del titolo né pulsanti chiudi/riduci/ingrandisci; con un monitor grande collegato andava bene.
+- Causa: la finestra è 1120×960 (minimo 900×700) e centrata; lo spazio utile del portatile è più basso, quindi la
+  barra del titolo finiva sopra il bordo dello schermo.
+- Soluzione: `Views/ScreenFit.cs`, chiamato da `AppController.BringToFront` alla prima apertura di ogni finestra.
+  Se la finestra non ci sta la riduce (anche sotto il minimo) e la ricentra, altrimenti la riporta dentro lo schermo.
+- Provata dall'utente sul portatile ("funziona"). Qui test e avvio erano bloccati da Smart App Control.
+
+---
+
 ## Da verificare / idee aperte
 
 - **Jira/Tempo con un account reale** (vedi 1.5.0). Idee: issue predefinita per todo, attributi di lavoro Tempo.
